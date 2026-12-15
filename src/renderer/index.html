@@ -1,0 +1,62 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' file:; img-src 'self' data: file:; script-src 'self';"
+    />
+    <title>E-Book-Read</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="root">
+      <div id="reader-stage">
+        <div id="reader-surface">
+          <div id="text-viewport">
+            <div id="text-column"><div id="reader-text"></div></div>
+          </div>
+          <div id="reading-progress" aria-hidden="true">
+            <span id="reading-progress-fill"></span>
+          </div>
+        </div>
+
+        <div id="drop-hint" class="hidden">
+          <div class="drop-hint-pill"><span id="drop-hint-text"></span></div>
+        </div>
+
+        <div id="locator-highlight" aria-hidden="true"></div>
+
+        <div id="resize-layer" aria-hidden="true">
+          <div class="resize-handle edge-top" data-edge="top"></div>
+          <div class="resize-handle edge-bottom" data-edge="bottom"></div>
+          <div class="resize-handle edge-left" data-edge="left"></div>
+          <div class="resize-handle edge-right" data-edge="right"></div>
+          <div class="resize-handle corner-top-left" data-edge="topLeft"></div>
+          <div class="resize-handle corner-top-right" data-edge="topRight"></div>
+          <div class="resize-handle corner-bottom-left" data-edge="bottomLeft"></div>
+          <div class="resize-handle corner-bottom-right" data-edge="bottomRight"></div>
+        </div>
+      </div>
+
+      <div id="toast-layer" aria-live="polite"></div>
+
+      <div id="panel-layer" class="hidden">
+        <div id="panel-backdrop"></div>
+        <div id="panel-dialog" role="dialog" aria-modal="true">
+          <div id="panel-content"></div>
+        </div>
+      </div>
+
+      <div id="image-overlay" class="hidden" title="双击图片放大">
+        <img id="image-overlay-img" alt="" draggable="false" />
+        <div id="image-overlay-caption"></div>
+      </div>
+    </div>
+
+    <script src="i18n.js"></script>
+    <script src="icons.js"></script>
+    <script src="panel.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

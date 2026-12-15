@@ -1,0 +1,56 @@
+{
+  "name": "e-book-read",
+  "productName": "E-Book-Read",
+  "version": "1.0.0",
+  "description": "E-Book-Read — a floating desktop reader with transparent text-only mode for low-distraction reading.",
+  "main": "src/main/main.js",
+  "author": "MapleLeaf",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --x64",
+    "pack": "electron-builder --win --x64 --dir",
+    "gen:i18n": "node tools/gen-i18n.js",
+    "gen:icons": "node tools/gen-icons.js",
+    "gen:tokens": "node tools/gen-m3-tokens.mjs",
+    "gen:appicon": "python tools/make_icon.py"
+  },
+  "devDependencies": {
+    "@material-design-icons/svg": "^0.14.15",
+    "@material/material-color-utilities": "^0.2.7",
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8"
+  },
+  "dependencies": {
+    "cheerio": "^1.0.0",
+    "fast-xml-parser": "^4.5.3",
+    "iconv-lite": "^0.6.3",
+    "image-size": "^1.2.1",
+    "jszip": "^3.10.1",
+    "pdfjs-dist": "^4.10.38"
+  },
+  "build": {
+    "appId": "com.example.ebookread",
+    "productName": "E-Book-Read",
+    "copyright": "Copyright © 2026 MapleLeaf",
+    "electronDist": "node_modules/electron/dist",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "icon": "assets/branding/ebookread.ico"
+    },
+    "portable": {
+      "artifactName": "E-Book-Read.exe"
+    }
+  }
+}
