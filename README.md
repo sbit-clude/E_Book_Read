@@ -220,14 +220,15 @@ electron . --debug-script=tools/debug-scripts/navigation.js --screenshot=out.png
 
 ### 推送到 GitHub
 
-仓库已初始化并带有 `.gitignore`（忽略 `node_modules/`、`dist/`、`_cache/`、`_testdata/`、
-`_reference/` 与日志文件）。授权后可直接：
+本仓库已推送到 <https://github.com/sbit-clude/E_Book_Read>（`master` 分支）。
+`.gitignore` 忽略 `node_modules/`、`dist/`、`_cache/`、`_testdata/`、`_reference/` 与日志文件。
+后续更新流程：
 
 ```bash
-git remote add origin <你的仓库地址>
-git push -u origin main
+git add -A
+git commit -m "说明本次改动"
+git push
 ```
 
-Windows 上首次推送时 Git Credential Manager 会弹出浏览器登录窗口完成 GitHub 授权；
-也可以在终端用 `gh auth login`（GitHub CLI）登录后再推送。
+Windows 上如凭据过期，Git Credential Manager 会弹出浏览器窗口重新授权。
 
