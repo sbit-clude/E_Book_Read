@@ -25,10 +25,10 @@ const ROOT = path.resolve(__dirname, '..', '..');
 const ASSETS_DIRECTORY = path.join(ROOT, 'assets');
 const PRELOAD_PATH = path.join(ROOT, 'src', 'preload', 'preload.js');
 const RENDERER_PATH = path.join(ROOT, 'src', 'renderer', 'index.html');
-const RELEASES_URL = 'https://github.com/yaoyao2mm/cheatreader/releases/latest';
+const RELEASES_URL = 'https://github.com/sbit-clude/E_Book_Read/releases/latest';
 const ISSUES_URL = 'https://github.com/sbit-clude/E_Book_Read/issues';
 const LATEST_VERSION_ENDPOINT =
-  'https://api.github.com/repos/yaoyao2mm/cheatreader/releases/latest';
+  'https://api.github.com/repos/sbit-clude/E_Book_Read/releases/latest';
 const CRASH_LOG = path.join(ROOT, '_reference', 'crash.log');
 
 function logCrash(label, error) {
@@ -400,7 +400,7 @@ async function fetchLatestVersion() {
       signal: controller.signal,
       headers: {
         Accept: 'application/vnd.github+json',
-        'User-Agent': 'cheatreader',
+        'User-Agent': 'e-book-read',
       },
     });
     if (!response.ok) return null;
