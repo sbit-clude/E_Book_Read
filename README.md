@@ -61,6 +61,22 @@
 
 打开后会用上次的进度继续。滚轮向下 / `↓` / `PageDown` 往后读，滚轮向上 / `↑` / `PageUp` 往回读。
 
+### 4. 电子书从哪里来
+
+本项目**只提供阅读器，不提供、也不抓取任何电子书文件**，请通过合法渠道获取书籍：
+
+- 你已经购买或借阅的电子书（购买的平台导出 / 本地备份）
+- 公共图书馆的数字资源（国家图书馆、各省市图书馆的电子书平台等）
+- 开放版权 / 公共领域的书：
+  - [Project Gutenberg](https://www.gutenberg.org/)（英文公版书）
+  - [Standard Ebooks](https://standardebooks.org/)（英文公版书精校版）
+  - [Internet Archive](https://archive.org/details/texts)（部分为借阅/受限内容，以站点说明为准）
+  - [中国哲学书电子化计划](https://ctext.org/zh)（中文古籍）
+- 正版电子书平台：微信读书、豆瓣阅读、得到、掌阅等（按其客户端或导出规则使用）
+
+> 请不要从未经授权的下载站获取或分发受版权保护的图书；本项目不鼓励、也不协助任何侵权行为。
+
+
 ## 使用说明
 
 ### 窗口操作
@@ -188,6 +204,14 @@ npm run pack       # 只打未压缩目录 dist/win-unpacked
 ```
 
 更详细的实现说明、数据格式、调试参数与开发验证脚本见 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)。
+
+## 贡献者
+
+- **MapleLeaf**（[@sbit-clude](https://github.com/sbit-clude)）— 发起、需求定义、测试与发布
+- **DeepSeek Harness（AI 编码助手）**— 代码实现、问题排查、测试与文档撰写
+
+> GitHub 右侧的 Contributors 列表只统计绑定了 GitHub 账号的提交作者；AI 助手没有自己的 GitHub 账号，
+> 因此以 README 名单和提交里的 `Co-authored-by` 形式署名。
 
 ## 致谢与许可
 
