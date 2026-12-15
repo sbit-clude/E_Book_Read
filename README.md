@@ -34,6 +34,7 @@
 ### 1. 运行
 
 - 从 [Releases](https://github.com/sbit-clude/E_Book_Read/releases) 下载便携版 `E-Book-Read.exe`，双击打开
+  - 当前版本 V1.0.0 直接下载：[E-Book-Read.exe](https://github.com/sbit-clude/E_Book_Read/releases/download/v1.0.0/E-Book-Read.exe)
 - 便携版每次启动会自解压，首次启动约需 10–15 秒；之后即可正常使用
 
 > 如果从浏览器下载后弹出「Windows 安全中心 / 来自 Internet 的文件」提示：
