@@ -26,7 +26,7 @@ const ASSETS_DIRECTORY = path.join(ROOT, 'assets');
 const PRELOAD_PATH = path.join(ROOT, 'src', 'preload', 'preload.js');
 const RENDERER_PATH = path.join(ROOT, 'src', 'renderer', 'index.html');
 const RELEASES_URL = 'https://github.com/yaoyao2mm/cheatreader/releases/latest';
-const ISSUES_URL = 'https://github.com/yaoyao2mm/cheatreader/issues';
+const ISSUES_URL = 'https://github.com/sbit-clude/E_Book_Read/issues';
 const LATEST_VERSION_ENDPOINT =
   'https://api.github.com/repos/yaoyao2mm/cheatreader/releases/latest';
 const CRASH_LOG = path.join(ROOT, '_reference', 'crash.log');

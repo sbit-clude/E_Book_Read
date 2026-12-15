@@ -68,6 +68,8 @@
     assetsDirectory: null,
     lineInfoCache: new Map(),
     overlayAsset: null,
+    overlayOpenedAt: 0,
+    pointerDownOnImage: false,
     tokens: null,
     workArea: null,
     staleBooks: new Set(),
@@ -918,7 +920,7 @@
           img.className = 'rimg';
           img.draggable = false;
           img.alt = '';
-          img.title = state.language === 'zh' ? '双击放大' : 'Double-click to enlarge';
+          img.title = state.language === 'zh' ? '点击放大' : 'Click to enlarge';
           img.dataset.asset = item.image.name;
           img.style.width = `${item.image.width}px`;
           img.style.height = `${item.image.height}px`;
@@ -928,6 +930,13 @@
         } else {
           showImageFallback(line, item);
         }
+        line.addEventListener('click', (event) => {
+          // Normally the window-drag pointerup opens the overlay; this covers
+          // the text-selection mode where no drag session is started.
+          if (event.defaultPrevented) return;
+          if (dragSession) return;
+          openImageOverlay(item.image.name);
+        });
         line.addEventListener('dblclick', (event) => {
           event.preventDefault();
           event.stopPropagation();
@@ -954,6 +963,7 @@
     const url = assetUrl(assetName);
     if (!url) return;
     state.overlayAsset = assetName;
+    state.overlayOpenedAt = Date.now();
     dom.overlayImage.src = url;
     dom.overlayCaption.textContent =
       state.language === 'zh' ? '点击任意处或按 Esc 关闭' : 'Click anywhere or press Esc to close';
@@ -1675,6 +1685,14 @@
     if (event.button !== 0) return;
     if (state.panelOpen) return;
     if (state.overlayAsset) return;
+
+    // Remember whether the press landed on an inline image. Pointer capture
+    // retargets the click/double-click to the surface, so the enlarge action
+    // is driven from here (pointerup without movement) instead of from the
+    // image's own click handler.
+    const pressedImage = event.target.closest ? event.target.closest('img.rimg') : null;
+    state.pointerDownOnImage = Boolean(pressedImage);
+
     if (state.settings.textSelectionEnabled && event.target.closest('#reader-text')) return;
     if (event.target.closest('#panel-layer')) return;
 
@@ -1692,6 +1710,7 @@
       pending: null,
       scheduled: false,
       moved: false,
+      pressedImageAsset: pressedImage ? pressedImage.dataset.asset || null : null,
     };
     api.getBounds().then((bounds) => {
       if (dragSession) dragSession.origin = bounds;
@@ -1733,17 +1752,29 @@
     });
   }
 
-  function endDrag() {
+  function endDrag(event) {
     window.removeEventListener('pointermove', onDragMove);
     window.removeEventListener('pointercancel', endDrag);
+    let pressedImageAsset = null;
     if (dragSession) {
       try {
         dom.surface.releasePointerCapture(dragSession.pointerId);
       } catch {
         // ignore
       }
+      if (
+        event &&
+        event.type === 'pointerup' &&
+        !dragSession.moved &&
+        dragSession.pressedImageAsset
+      ) {
+        pressedImageAsset = dragSession.pressedImageAsset;
+      }
     }
     dragSession = null;
+    if (pressedImageAsset) {
+      openImageOverlay(pressedImageAsset);
+    }
   }
 
   // Edge / corner resizing. The window is a transparent frameless one, so the
@@ -2063,6 +2094,7 @@
 
     dom.surface.addEventListener('dblclick', (event) => {
       if (state.panelOpen) return;
+      if (state.pointerDownOnImage) return;
       if (event.target.closest && event.target.closest('.kind-image')) return;
       if (state.settings.modeToggleTrigger !== 'doubleClick') return;
       event.preventDefault();
@@ -2095,7 +2127,13 @@
 
     window.addEventListener('keydown', handleKeyDown);
 
-    dom.imageOverlay.addEventListener('click', () => closeImageOverlay());
+    dom.imageOverlay.addEventListener('click', () => {
+      // A double-click on an image opens the overlay on the first click; the
+      // second click lands on the overlay itself. Ignore it so the image stays
+      // enlarged instead of flashing open and closed.
+      if (Date.now() - state.overlayOpenedAt < 350) return;
+      closeImageOverlay();
+    });
     window.addEventListener(
       'keydown',
       (event) => {
