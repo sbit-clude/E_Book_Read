@@ -5,7 +5,7 @@
   "description": "E-Book-Read — a floating desktop reader with transparent text-only mode for low-distraction reading.",
   "main": "src/main/main.js",
   "author": "MapleLeaf",
-  "license": "UNLICENSED",
+  "license": "SEE LICENSE IN LICENSE",
   "private": true,
   "scripts": {
     "start": "electron .",

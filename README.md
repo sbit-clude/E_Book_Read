@@ -208,15 +208,18 @@ electron . --debug-script=tools/debug-scripts/navigation.js --screenshot=out.png
 
 ---
 
-## 8. 许可提示
+## 8. 许可证
 
-原版仓库使用 **CheatReader Non-Commercial License**：允许个人学习、研究、交流等非商业用途的
-使用、阅读、修改与分发；未经作者书面许可不得商用、售卖或付费分发。
-本复刻同样是源码级参考的个人用途实现，请勿用于商业分发。
+本仓库**整体采用** [CheatReader Non-Commercial License 1.0](LICENSE)（与原项目
+[yaoyao2mm/cheatreader](https://github.com/yaoyao2mm/cheatreader) 相同）：允许个人学习、研究、
+交流等非商业用途的使用、阅读、修改与分发；未经原作者书面许可不得商用、售卖或付费分发。
 
-本仓库中的图标资源（`assets/`）、界面文案（`src/renderer/i18n.js`）与部分阅读逻辑移植自
-[yaoyao2mm/cheatreader](https://github.com/yaoyao2mm/cheatreader)，适用其非商业许可，
-许可证原文见 [LICENSE-CheatReader.txt](LICENSE-CheatReader.txt)。如需商业使用，请先取得原作者许可。
+- 原始作品：Copyright (c) 2026 yaoyao2mm
+- 本仓库的 Electron 复刻与 V1.0.0 功能修改：Copyright (c) 2026 MapleLeaf
+- 图标资源（`assets/`）、界面文案（`src/renderer/i18n.js`）与部分阅读逻辑移植自原项目
+
+许可证要求任何副本、修改或分发都保留原有版权声明、许可证全文与署名，因此请勿删除 `LICENSE`
+文件。如需商业使用，请先取得原作者 yaoyao2mm 的书面许可。
 
 ### 推送到 GitHub
 
