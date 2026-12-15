@@ -1,4 +1,4 @@
-# E-Book-Read 开发说明
+﻿# E-Book-Read 开发说明
 
 面向开发者的实现细节、技术选型与验证入口。用户向的使用说明见 [README](../README.md)。
 
@@ -191,6 +191,8 @@ electron . --debug-script=tools/debug-scripts/navigation.js --screenshot=out.png
 npm run dist                     # 打便携版 dist/E-Book-Read.exe
 git add -A && git commit -m "…"
 git push
+node tools/publish-release.js --tag v1.0.0 --title "E-Book-Read V1.0.0" \
+     --notes docs/release-notes/v1.0.0.md   # 创建/更新 GitHub Release 并上传 exe
 ```
 
 `.gitignore` 忽略 `node_modules/`、`dist/`、`_cache/`、`_testdata/`、`_reference/` 与日志。
